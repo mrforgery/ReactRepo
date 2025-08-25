@@ -1,0 +1,6 @@
+{
+  "name": "LottoBaws",
+  "description": "An advanced AI-powered lottery prediction system for all California lottery games. Features full data persistence, real historical data, authentic win-checking, data-driven predictions from configurable algorithms, a daily 'Auto-Pilot' mode, and deep, game-specific performance analytics.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

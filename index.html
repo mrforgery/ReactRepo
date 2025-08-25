@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LottoBaws - AI Prediction System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^0.14.0",
+    "marked": "https://esm.sh/marked@^13.0.2",
+    "chart.js/auto": "https://esm.sh/chart.js@^4.4.3/auto",
+    "chart.js/": "https://esm.sh/chart.js@^4.5.0/"
+  }
+}
+</script>
+    <script type="module" src="index.tsx"></script>
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <header>
+      <h1><i class="fa-solid fa-brain-circuit"></i> LottoBaws <span class="header-thin">Prediction System</span></h1>
+      <div class="main-controls">
+          <div class="control-group">
+            <label for="master-autopilot-switch">Auto-Pilot</label>
+            <label class="switch master-switch">
+                <input type="checkbox" id="master-autopilot-switch">
+                <span class="slider round"></span>
+            </label>
+          </div>
+          <button id="generate-all-btn" class="header-btn"><i class="fa-solid fa-layer-group"></i> Generate For All</button>
+          <button id="settings-btn" class="header-btn"><i class="fa-solid fa-gear"></i> Settings</button>
+      </div>
+    </header>
+    <nav id="main-tabs" class="tabs">
+      <!-- DYNAMIC GAME TABS WILL BE INSERTED HERE -->
+       <button class="tab-btn" data-tab="autopilot-dashboard">
+        <i class="fa-solid fa-robot"></i> Auto-Pilot
+      </button>
+      <button class="tab-btn" data-tab="all-picks">
+        <i class="fa-solid fa-ticket-simple"></i> All My Picks
+      </button>
+      <button class="tab-btn" data-tab="global-stats">
+        <i class="fa-solid fa-chart-pie"></i> Overall Performance
+      </button>
+    </nav>
+    <main>
+      <!-- Main Content Area that will be dynamically populated -->
+      <div id="main-content-area">
+          <!-- JS will render the active tab's content here -->
+      </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <!-- Live Drawing Modal -->
+    <div id="drawing-modal-overlay" class="modal-overlay">
+        <div id="drawing-modal" class="modal-content">
+            <h2 id="modal-game-name">Latest Official Results</h2>
+            <p id="modal-draw-date">Revealing the winning numbers!</p>
+            <div id="modal-winning-numbers" class="numbers"></div>
+            <div id="modal-results"></div>
+            <button id="modal-close-btn" class="action-btn-secondary">Close</button>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal-overlay" class="modal-overlay">
+        <div id="settings-modal" class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-gear"></i> Application Settings</h2>
+                <button id="settings-close-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="settings-content">
+                <h3>Enabled Algorithms</h3>
+                <p>Choose which algorithms are available for generation and for the 'Auto-Select' feature.</p>
+                <div id="algorithm-settings-container" class="settings-grid">
+                    <!-- Algorithm toggles populated by JS -->
+                </div>
+            </div>
+             <div class="modal-footer">
+                <button id="settings-save-btn" class="action-btn-secondary"><i class="fa-solid fa-save"></i> Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+      <p>
+        Disclaimer: This tool is for entertainment purposes only and does not
+        guarantee winnings. Please play responsibly.
+      </p>
+    </footer>
+  </body>
+</html>
